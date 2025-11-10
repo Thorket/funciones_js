@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>4 Colores</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+      }
+      .palette {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+      .color-box {
+        width: 200px;
+        height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        cursor: pointer;
+        user-select: none;
+        box-sizing: border-box;
+      }
+      #key {
+        width: 200px;
+        height: 200px;
+        background: #ffffff;
+        border: 2px solid #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 12px;
+      }
+      #created-container {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>4 Colores</h1>
+
+    <div class="palette" id="initial-palette">
+      <div id="box-blue" class="color-box" style="background: blue">Azul</div>
+      <div id="box-red" class="color-box" style="background: red">Rojo</div>
+      <div id="box-green" class="color-box" style="background: green">
+        Verde
+      </div>
+      <div
+        id="box-yellow"
+        class="color-box"
+        style="background: yellow; color: #000"
+      >
+        Amarillo
+      </div>
+    </div>
+
+    <div>
+      <div id="key">key</div>
+      <p>Presiona a / s / d para cambiar el color del recuadro "key".</p>
+      <p>
+        Presiona q / w / e para crear un nuevo recuadro con color morado / gris
+        / café.
+      </p>
+    </div>
+
+    <div id="created-container"></div>
+
+    <script>
+      const initialIds = ["box-blue", "box-red", "box-green", "box-yellow"];
+      initialIds.forEach((id) => {
+        const el = document.getElementById(id);
+        el.addEventListener("click", function () {
+          el.style.background = "black";
+          el.style.color = "#fff";
+        });
+      });
+
+      let currentColor = null;
+
+      const keyBox = document.getElementById("key");
+      const createdContainer = document.getElementById("created-container");
+
+      function createColorBox(colorName, label) {
+        const div = document.createElement("div");
+        div.className = "color-box";
+        div.style.background = colorName;
+        div.style.color =
+          colorName === "yellow" || colorName === "#ffffcc" ? "#000" : "#fff";
+        div.textContent = label || colorName;
+
+        div.addEventListener("click", function () {
+          div.style.background = "black";
+          div.style.color = "#fff";
+        });
+        createdContainer.appendChild(div);
+      }
+
+      document.addEventListener("keydown", function (event) {
+        const k = event.key.toLowerCase();
+
+        if (k === "a") {
+          currentColor = "pink";
+          keyBox.style.background = "pink";
+          keyBox.style.color = "#000";
+        } else if (k === "s") {
+          currentColor = "orange";
+          keyBox.style.background = "orange";
+          keyBox.style.color = "#000";
+        } else if (k === "d") {
+          currentColor = "lightblue";
+          keyBox.style.background = "lightblue";
+          keyBox.style.color = "#000";
+        } else if (k === "q") {
+          createColorBox("purple", "Morado");
+        } else if (k === "w") {
+          createColorBox("gray", "Gris");
+        } else if (k === "e") {
+          createColorBox("brown", "Café");
+        }
+      });
+    </script>
+  </body>
+</html>
